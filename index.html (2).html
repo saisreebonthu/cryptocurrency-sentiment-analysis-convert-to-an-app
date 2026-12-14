@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CryptoPulse | Sentiment Analysis</title>
+<style>
+:root{--bg:#0a1020;--panel:#111b30;--panel2:#15223a;--line:#263653;--text:#edf3ff;--muted:#9aabc7;--cyan:#53d6e8;--purple:#9b8cff;--green:#36d69a;--red:#ff7185;--yellow:#f5c96a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1c2850 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:#0a1020d9;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}
+.brand{font-size:21px;font-weight:800;letter-spacing:.2px}.brand span{color:var(--cyan)}.brand small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:600}
+nav{display:flex;gap:25px;color:var(--muted);font-size:13px}nav a{color:inherit;text-decoration:none}nav a:hover{color:var(--cyan)}
+.wrap{max-width:1180px;margin:auto;padding:42px 24px 70px}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:10px 0}.hero p{color:var(--muted);max-width:620px;margin:0}.live{border:1px solid #2b6c68;background:#123b3a;color:#8af0c9;padding:8px 12px;border-radius:30px;font-size:12px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:28px 0}.card,.panel{background:linear-gradient(145deg,#14213a,#101a2d);border:1px solid var(--line);border-radius:16px}.card{padding:18px}.card label{color:var(--muted);font-size:12px}.metric{font-size:27px;font-weight:750;margin-top:6px}.sub{font-size:11px;color:var(--muted);margin-top:3px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.panel{padding:23px}.panel h2{font-size:17px;margin:0 0 5px}.hint{color:var(--muted);font-size:12px;margin:0 0 18px}.controls{display:flex;gap:10px;margin-bottom:13px}select,textarea{width:100%;background:#0b1426;border:1px solid #30415f;border-radius:10px;color:var(--text);padding:12px;font:inherit;outline:none}select{max-width:190px}textarea{height:150px;resize:vertical}select:focus,textarea:focus{border-color:var(--cyan)}button{border:0;border-radius:10px;padding:12px 18px;font-weight:750;cursor:pointer;background:linear-gradient(100deg,var(--cyan),#8e9cff);color:#071322}button:hover{filter:brightness(1.08)}.actions{display:flex;align-items:center;gap:12px;margin-top:13px}.secondary{background:#1b2b47;color:#dce8ff;border:1px solid #344967}.tiny{color:var(--muted);font-size:11px}.result{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#0c1628;display:none}.result.show{display:block}.result-top{display:flex;justify-content:space-between;align-items:center}.pill{padding:5px 11px;border-radius:30px;font-weight:800;font-size:12px}.positive{background:#123b32;color:#68e7b3}.negative{background:#451f30;color:#ff9bad}.neutral{background:#27344b;color:#c6d3e8}.bar{height:8px;border-radius:9px;background:#25334b;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .4s}.result small{color:var(--muted)}.chartbox{display:flex;align-items:center;gap:24px;padding:10px 0}.donut{width:145px;height:145px;border-radius:50%;background:conic-gradient(var(--green) 0 58%,var(--red) 58% 81%,#7185a5 81%);position:relative;flex:none}.donut:after{content:"SAMPLE";position:absolute;inset:17px;background:#111b30;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1px}.legend{display:grid;gap:12px;flex:1}.legend div{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}.history{margin-top:18px}.history-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #263653;font-size:12px}.history-row span:first-child{color:#dce7f8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:75%}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.step{padding:15px;border:1px solid var(--line);border-radius:12px;background:#101a2d}.step b{display:block;font-size:12px;margin-bottom:5px}.step span{font-size:11px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var(--muted);font-size:11px}
+@media(max-width:800px){nav{display:none}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:440px){.stats{gap:9px}.card{padding:13px}.metric{font-size:22px}.controls{flex-direction:column}select{max-width:none}.panel{padding:17px}.chartbox{gap:14px}.donut{width:115px;height:115px}}
+</style>
+</head>
+<body>
+<header><div class="brand">◈ Crypto<span>Pulse</span><small>SENTIMENT INTELLIGENCE</small></div><nav><a href="#dashboard">Dashboard</a><a href="#analyser">Text analyser</a><a href="#workflow">How it works</a></nav><span class="live">● DEMO MODE</span></header>
+<main class="wrap" id="dashboard">
+<section class="hero"><div><div class="eyebrow">Natural language processing · Machine learning</div><h1>Crypto market sentiment<br>at a glance.</h1><p>Explore the tone of cryptocurrency conversations. Enter a post or headline to classify its expressed opinion as positive, negative or neutral.</p></div></section>
+<section class="stats">
+<div class="card"><label>Texts analysed this session</label><div class="metric" id="count">128</div><div class="sub">Illustrative dashboard value</div></div>
+<div class="card"><label>Positive sentiment</label><div class="metric" style="color:var(--green)">58%</div><div class="sub">Illustrative sample distribution</div></div>
+<div class="card"><label>Negative sentiment</label><div class="metric" style="color:var(--red)">23%</div><div class="sub">Illustrative sample distribution</div></div>
+<div class="card"><label>Neutral sentiment</label><div class="metric">19%</div><div class="sub">Illustrative sample distribution</div></div>
+</section>
+<section class="grid">
+<div class="panel" id="analyser"><h2>Text sentiment analyser</h2><p class="hint">Choose a cryptocurrency and paste a post, comment or news headline.</p>
+<div class="controls"><select id="coin"><option>Bitcoin (BTC)</option><option>Ethereum (ETH)</option><option>Other cryptocurrency</option></select><span class="tiny" style="align-self:center">TEXT CLASSIFICATION</span></div>
+<textarea id="message" placeholder="Example: Bitcoin adoption continues to grow and the project has strong potential..."></textarea>
+<div class="actions"><button onclick="analyse()">Analyse sentiment →</button><button class="secondary" onclick="clearText()">Clear</button></div>
+<div class="result" id="result"><div class="result-top"><strong>Prediction result</strong><span id="pill" class="pill neutral">NEUTRAL</span></div><div style="font-size:20px;font-weight:800;margin-top:10px" id="resultTitle">Neutral sentiment</div><div class="bar"><i id="confidence"></i></div><small id="detail">Demo classification result</small></div>
+</div>
+<div class="panel"><h2>Sentiment overview</h2><p class="hint">Example distribution for a sample dataset — not live market data.</p><div class="chartbox"><div class="donut"></div><div class="legend"><div><span><i class="dot" style="background:var(--green)"></i>Positive</span><b>58%</b></div><div><span><i class="dot" style="background:var(--red)"></i>Negative</span><b>23%</b></div><div><span><i class="dot" style="background:#7185a5"></i>Neutral</span><b>19%</b></div></div></div>
+<h2 class="history">Recent analyses</h2><div id="history"><div class="history-row"><span>Bitcoin adoption continues to grow...</span><span class="pill positive">POSITIVE</span></div><div class="history-row"><span>Market conditions remain unchanged...</span><span class="pill neutral">NEUTRAL</span></div><div class="history-row"><span>Investors are concerned about losses...</span><span class="pill negative">NEGATIVE</span></div></div>
+</div>
+</section>
+<section id="workflow" style="margin-top:28px"><div class="eyebrow">Project methodology</div><h2 style="margin:7px 0 4px">How the application works</h2><p class="hint">This follows the pipeline described in your project report.</p><div class="steps"><div class="step"><b>01 · Data collection</b><span>Collect labelled cryptocurrency-related text.</span></div><div class="step"><b>02 · Preprocessing</b><span>Clean text, tokenize and handle noise.</span></div><div class="step"><b>03 · TF-IDF features</b><span>Convert text into numerical features.</span></div><div class="step"><b>04 · ML prediction</b><span>Classify as positive, negative or neutral.</span></div></div></section>
+<section class="panel" style="margin-top:20px"><h2>Important implementation note</h2><p class="hint" style="margin:8px 0 0">This page is a front-end prototype. Its text analyser uses a small illustrative word-matching demo, not your trained Scikit-learn model. The dashboard figures are sample values. To make it a real ML application, connect the form to a Python Flask API that loads your trained TF-IDF vectorizer and Logistic Regression model. Sentiment describes expressed public opinion; it does not predict cryptocurrency prices.</p></section>
+</main>
+<footer>CryptoPulse · Cryptocurrency Sentiment Analysis · Academic project prototype</footer>
+<script>
+let total=128;
+const positive=['good','great','amazing','bullish','growth','strong','adoption','profit','rise','rising','surge','success','positive','promising','upgrade','gain','excellent','optimistic'];
+const negative=['bad','crash','bearish','loss','decline','fall','falling','risk','scam','poor','negative','drop','fear','weak','sell-off','disappointing','hack','concern'];
+function analyse(){
+ const text=document.getElementById('message').value.trim();
+ if(!text){alert('Please enter some cryptocurrency-related text first.');return;}
+ const words=(text.toLowerCase().match(/[a-z-]+/g)||[]);
+ let p=0,n=0;words.forEach(w=>{if(positive.includes(w))p++;if(negative.includes(w))n++;});
+ let sentiment=p>n?'Positive':n>p?'Negative':'Neutral';
+ let confidence=Math.min(94,Math.max(55,Math.round(58+Math.abs(p-n)*9+Math.min(p+n,4)*3)));
+ const pill=document.getElementById('pill');pill.textContent=sentiment.toUpperCase();pill.className='pill '+sentiment.toLowerCase();
+ document.getElementById('resultTitle').textContent=sentiment+' sentiment';
+ document.getElementById('confidence').style.width=confidence+'%';
+ document.getElementById('detail').textContent='Demo confidence indicator: '+confidence+'% · '+document.getElementById('coin').value+' · '+words.length+' words processed. Not a trained ML prediction.';
+ document.getElementById('result').classList.add('show');
+ total++;document.getElementById('count').textContent=total;
+ const row=document.createElement('div');row.className='history-row';
+ const snippet=document.createElement('span');snippet.textContent=text.length>42?text.slice(0,42)+'…':text;
+ const tag=document.createElement('span');tag.className='pill '+sentiment.toLowerCase();tag.textContent=sentiment.toUpperCase();
+ row.append(snippet,tag);const history=document.getElementById('history');history.prepend(row);
+}
+function clearText(){document.getElementById('message').value='';document.getElementById('result').classList.remove('show');}
+</script>
+</body>
+</html>
